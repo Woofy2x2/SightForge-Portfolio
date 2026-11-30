@@ -4,6 +4,8 @@ SightForge is a Windows desktop application for building and running machine vis
 
 Personal project by Duy, developed with AI assistance. Built with C#, .NET 10, WinForms, WebView2, JavaScript and MVTec HALCON 26.05.
 
+**[Watch the SightForge video on YouTube](https://youtu.be/yJ9K4rFwjU8)**
+
 ![SightForge graph editor showing the five steps of a region-area inspection and the measured area of 6,449 pixels](images/area-inspection.png)
 
 *The web editor displaying results recorded by the native CLI. The screenshot uses the editor's browser test host.*
