@@ -29,7 +29,7 @@ function assertNoNodeOverlaps(nodes, layoutNodes, sizes) {
   }
 }
 
-test('1) chuỗi tuyến tính A→B→C xếp thành hàng tăng dần theo x (và hỗ trợ dây p:... / gate / hướng TB)', () => {
+test('1) linear chain A→B→C arranges monotonically along X (with p:.../gate links and TB mode)', () => {
   const nodes = [
     { id: '1', type: 'start', x: 500, y: 300 },
     { id: '2', type: 'load_image', x: 100, y: 500 },
@@ -58,7 +58,7 @@ test('1) chuỗi tuyến tính A→B→C xếp thành hàng tăng dần theo x (
   assertNoNodeOverlaps(nodes, resTB.nodes, sizes);
 });
 
-test('2) rẽ nhánh/hợp nhất (diamond) không chồng node, không cắt dây không cần thiết, căn giữa theo trung bình y', () => {
+test('2) diamond branch/merge avoids node overlaps, minimizes crossings, and centers along Y', () => {
   // Scrambled initial positions where B and C would cross if not reordered
   const nodes = [
     { id: 'A', type: 'start', x: 400, y: 400 },
@@ -101,7 +101,7 @@ test('2) rẽ nhánh/hợp nhất (diamond) không chồng node, không cắt d�
   assert.ok(Math.abs(centerD - avgCenter) <= 2, `D center (${centerD}) should be near average of B2 & C2 (${avgCenter})`);
 });
 
-test('3) hai luồng Start tách thành hai dải (lanes) riêng biệt, xếp chồng dọc theo laneGap, không chồng nhau', () => {
+test('3) separate Start flows split into distinct vertical lanes without overlap', () => {
   const nodes = [
     { id: 's1', type: 'start', x: 50, y: 50 },
     { id: 'n1', type: 'load_image', x: 60, y: 60 },
@@ -127,7 +127,7 @@ test('3) hai luồng Start tách thành hai dải (lanes) riêng biệt, xếp c
   assert.ok(lane2MinTop >= lane1MaxBottom + laneGap, `Lane 2 top (${lane2MinTop}) must be >= Lane 1 bottom (${lane1MaxBottom}) + laneGap (${laneGap})`);
 });
 
-test('4) node lẻ loi (không nối với ai) xếp gọn thành lưới ở cuối thay vì rải rác', () => {
+test('4) disconnected orphan nodes pack cleanly into a trailing grid', () => {
   const nodes = [
     { id: '1', type: 'start', x: 100, y: 100 },
     { id: '2', type: 'load_image', x: 400, y: 100 },
@@ -156,7 +156,7 @@ test('4) node lẻ loi (không nối với ai) xếp gọn thành lưới ở cu
   assert.equal(ys.size, 2, '4 isolated nodes should have 2 grid rows');
 });
 
-test('5) vòng lặp (dữ liệu xấu: chu trình 3 node, chu trình 2 node, tự nối) không treo và trả tọa độ hợp lệ', () => {
+test('5) cyclic graphs (3-cycle, 2-cycle, self-loop) terminate safely with finite coordinates', () => {
   const nodes = [
     { id: '1', type: 'start', x: 10, y: 10 },
     { id: '2', type: 'math', x: 10, y: 10 },
@@ -181,7 +181,7 @@ test('5) vòng lặp (dữ liệu xấu: chu trình 3 node, chu trình 2 node, t
   assert.ok(res.nodes['1'].x < res.nodes['2'].x, 'Start node remains before cycle nodes');
 });
 
-test('6) group: thành viên nằm trong khung, group không chồng nhau, không che node ngoài group, group thu gọn là một khối', () => {
+test('6) groups keep members inside bounds, avoid group/external overlaps, and treat collapsed groups as blocks', () => {
   const nodes = [
     { id: '1', type: 'start', x: 20, y: 100 },      // center = (130, 145) -> outside g1
     { id: '2', type: 'blur', x: 220, y: 120 },      // center = (340, 175) -> inside group g1
@@ -245,7 +245,7 @@ test('6) group: thành viên nằm trong khung, group không chồng nhau, khôn
   assert.equal(res.groups.g3.h, 240, 'Collapsed group preserves saved expanded height');
 });
 
-test('7) scope selection không di chuyển node không chọn, giữ điểm neo của vùng chọn và không đè lên node không chọn', () => {
+test('7) selection scope keeps unselected nodes fixed, preserves anchor, and avoids collisions', () => {
   const nodes = [
     { id: 'u1', type: 'start', x: 100, y: 100 },
     { id: 'u2', type: 'blur', x: 420, y: 100 }, // unselected obstacle right where s2 would land!
@@ -275,7 +275,7 @@ test('7) scope selection không di chuyển node không chọn, giữ điểm ne
   assertNoNodeOverlaps(nodes, res.nodes, sizes);
 });
 
-test('8) idempotent (chạy 2 lần y hệt) và ổn định (xáo thứ tự nodes/links đầu vào vẫn cho cùng kết quả)', () => {
+test('8) layout is idempotent (second pass identical) and deterministic under shuffled input order', () => {
   const nodes = [
     { id: '1', type: 'start', x: 350, y: 420 },
     { id: '2', type: 'load_image', x: 90, y: 110 },
@@ -312,7 +312,7 @@ test('8) idempotent (chạy 2 lần y hệt) và ổn định (xáo thứ tự n
   assert.deepEqual(runPermuted, run1, 'Permuted input arrays must return identical layout');
 });
 
-test('9) chế độ snap: mọi tọa độ node và group đều chia hết cho grid', () => {
+test('9) grid snapping aligns all node and group coordinates to grid multiples', () => {
   const grid = 24;
   const nodes = [
     { id: '1', type: 'start', x: 13, y: 29 },
@@ -349,7 +349,7 @@ test('9) chế độ snap: mọi tọa độ node và group đều chia hết ch
   }
 });
 
-test('10) hiệu năng: 300 node / 600 dây phải hoàn thành < 200 ms và không có 2 node chồng nhau', () => {
+test('10) performance: 300 nodes / 600 links finish in < 200 ms with zero overlaps', () => {
   const nodes = [];
   const links = [];
   const sizes = {};

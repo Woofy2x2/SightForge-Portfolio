@@ -1,0 +1,14 @@
+SightForge Portfolio
+Copyright (c) 2026 Duy (Woofy2x2). All rights reserved.
+
+This repository is a public portfolio showcase for SightForge.
+You may view, clone, and run the included web demo and tests locally for
+evaluation, hiring, and educational review. Redistribution or commercial use
+of the SightForge showcase materials, editor styles, or layout module requires
+prior written permission from the author.
+
+Third-Party Components
+----------------------
+- OpenCV.js (`docs/vendor/opencv.js`, `docs/vendor/opencv.wasm`) is licensed
+  under the Apache License 2.0. See `docs/vendor/LICENSE-OpenCV.txt` and
+  `docs/vendor/README.md` for details.

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Run a SightForge inspection in your browser. Wire OpenCV nodes, adjust the threshold and inspect each measured part.">
-  <title>SightForge · Web editor</title>
+  <meta name="description" content="Interactive SightForge machine vision editor demo. Wire OpenCV.js WASM nodes, tune thresholds live, auto-layout graphs, and evaluate PASS/FAIL verdicts.">
+  <title>SightForge · Interactive Vision Editor</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="editor/tokens.css">
   <link rel="stylesheet" href="editor/components.css">
@@ -15,8 +15,19 @@
 </head>
 <body class="no-side">
   <header class="titlebar">
-    <strong>SightForge</strong><span class="title-divider"></span><span id="project">Washer inspection</span>
-    <a href="https://github.com/Woofy2x2/SightForge-Portfolio">GitHub ↗</a>
+    <strong>SightForge</strong><span class="title-divider"></span>
+    <label class="preset-picker" aria-label="Demo preset">
+      <select id="preset" aria-label="Choose inspection preset">
+        <option value="washer">Washer inspection (PASS/FAIL)</option>
+        <option value="pcb">PCB pad inspection (8 pads)</option>
+        <option value="edges">Edge detection (Canny)</option>
+      </select>
+    </label>
+    <div class="title-actions">
+      <button id="export-json" class="tb-btn" data-icon="copy" title="Export graph as JSON">Export JSON</button>
+      <button id="theme-btn" class="tb-btn" title="Switch editor theme">Theme: Dark</button>
+      <a href="https://github.com/Woofy2x2/SightForge-Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </header>
   <main id="main">
     <div id="workspace">
@@ -38,7 +49,8 @@
           <div id="run-toolbar" role="toolbar" aria-label="Run controls">
             <button id="brun" class="primary" data-icon="play" disabled>Run once</button>
             <button id="add" data-icon="add">Add node</button>
-            <span class="rt-sep"></span><button id="reset" data-icon="refresh">Reset demo</button>
+            <button id="arrange" data-icon="arrange" title="Run SightForge pure auto-layout engine">Auto layout</button>
+            <span class="rt-sep"></span><button id="reset" data-icon="refresh">Reset</button>
           </div>
           <div id="canvas-tools" role="toolbar" aria-label="Graph view">
             <button id="zoom-out" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
@@ -49,14 +61,18 @@
       </section>
     </div>
     <section id="viewer" aria-label="Image viewer">
-      <div class="viewer-head"><span class="window-title"><i></i> Main window</span><div class="switch"><button id="raw" aria-pressed="false">Source</button><button id="output" aria-pressed="true">Output</button></div></div>
+      <div class="viewer-head">
+        <span class="window-title"><i></i> Main window</span>
+        <span id="verdict-pill" class="verdict-pill" hidden></span>
+        <div class="switch"><button id="raw" aria-pressed="false">Source</button><button id="output" aria-pressed="true">Output</button></div>
+      </div>
       <div class="image-bed"><canvas id="preview" aria-label="Selected node output"></canvas></div>
-      <div class="image-caption"><strong id="stage">Find contours</strong><span id="dim"></span></div>
+      <div class="image-caption"><strong id="stage">Pass / Fail</strong><span id="dim"></span></div>
       <section class="measurements"><div class="measure-head"><h2>Results</h2><span id="object-count"></span></div><div id="details"></div></section>
     </section>
   </main>
   <footer><div><i id="lamp"></i><span id="message" role="status">Loading OpenCV…</span></div><span id="graph-stats"></span><span class="runtime">OpenCV.js · WebAssembly</span></footer>
   <input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
-  <dialog id="guide"><div><h2>Editor controls</h2><p>Drag a node by its title. Drag the grid to pan, or scroll to zoom.</p><p>Select an output port, then an input port to connect two nodes. You can also drag between ports. Select a wire to disconnect it.</p><p>Click a node to inspect its image. Open Properties to adjust the operation. Delete removes the selected processing node. Ctrl + Enter runs the graph.</p><button id="close-help" class="primary">Close</button></div></dialog>
+  <dialog id="guide"><div><h2>Editor controls</h2><p>Drag a node by its title. Drag the grid to pan, or scroll to zoom. Click <b>Auto layout</b> to arrange the graph using SightForge's pure layout engine.</p><p>Drag from an output port to an input port (or click output then input) to connect nodes. Click a wire to disconnect it.</p><p>Click a node to inspect its output. Open <b>Properties</b> and drag sliders for live processing. Press <b>Delete</b> to remove a node, or <b>Ctrl + Enter</b> to run.</p><button id="close-help" class="primary">Close</button></div></dialog>
 </body>
 </html>
