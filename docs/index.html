@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Run a SightForge inspection in your browser. Wire OpenCV nodes, adjust the threshold and inspect each measured part.">
+  <title>SightForge · Web editor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor/tokens.css">
+  <link rel="stylesheet" href="editor/components.css">
+  <link rel="stylesheet" href="editor/icons.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="no-side">
+  <header class="titlebar">
+    <strong>SightForge</strong><span class="title-divider"></span><span id="project">Washer inspection</span>
+    <a href="https://github.com/Woofy2x2/SightForge-Portfolio">GitHub ↗</a>
+  </header>
+  <main id="main">
+    <div id="workspace">
+      <aside id="side">
+        <nav id="rail" aria-label="Editor">
+          <button id="palette-toggle" class="rl" aria-label="Node list" title="Node list" aria-expanded="false" aria-controls="sp"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg></button>
+          <button id="open" class="rl" aria-label="Open image" title="Open image" data-icon="folder"></button>
+          <span class="sp"></span>
+          <button id="help" class="rl" aria-label="Controls" title="Controls" data-icon="info"></button>
+        </nav>
+        <section id="sp" aria-label="Node library">
+          <div class="sph"><small>Nodes</small><button id="close-palette" data-icon="close" aria-label="Close node list"></button></div>
+          <div class="nsearch"><input id="search" type="search" placeholder="Search nodes…" aria-label="Search nodes"></div><div id="nlist"></div>
+        </section>
+      </aside>
+      <section id="pane-code" aria-label="Node editor">
+        <div id="canvas">
+          <div id="world"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
+          <div id="run-toolbar" role="toolbar" aria-label="Run controls">
+            <button id="brun" class="primary" data-icon="play" disabled>Run once</button>
+            <button id="add" data-icon="add">Add node</button>
+            <span class="rt-sep"></span><button id="reset" data-icon="refresh">Reset demo</button>
+          </div>
+          <div id="canvas-tools" role="toolbar" aria-label="Graph view">
+            <button id="zoom-out" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+            <button id="zoom-in" data-icon="add" title="Zoom in" aria-label="Zoom in"></button>
+            <button id="fit" data-icon="map" title="Fit graph" aria-label="Fit graph"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section id="viewer" aria-label="Image viewer">
+      <div class="viewer-head"><span class="window-title"><i></i> Main window</span><div class="switch"><button id="raw" aria-pressed="false">Source</button><button id="output" aria-pressed="true">Output</button></div></div>
+      <div class="image-bed"><canvas id="preview" aria-label="Selected node output"></canvas></div>
+      <div class="image-caption"><strong id="stage">Find contours</strong><span id="dim"></span></div>
+      <section class="measurements"><div class="measure-head"><h2>Results</h2><span id="object-count"></span></div><div id="details"></div></section>
+    </section>
+  </main>
+  <footer><div><i id="lamp"></i><span id="message" role="status">Loading OpenCV…</span></div><span id="graph-stats"></span><span class="runtime">OpenCV.js · WebAssembly</span></footer>
+  <input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+  <dialog id="guide"><div><h2>Editor controls</h2><p>Drag a node by its title. Drag the grid to pan, or scroll to zoom.</p><p>Select an output port, then an input port to connect two nodes. You can also drag between ports. Select a wire to disconnect it.</p><p>Click a node to inspect its image. Open Properties to adjust the operation. Delete removes the selected processing node. Ctrl + Enter runs the graph.</p><button id="close-help" class="primary">Close</button></div></dialog>
+</body>
+</html>
