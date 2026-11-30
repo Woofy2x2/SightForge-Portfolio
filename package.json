@@ -1,0 +1,8 @@
+{
+  "name": "sightforge-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test Testing/frontend/auto-layout.test.mjs"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 2,
+  "version": 2,
+  "nodes": [
+    {
+      "id": "1",
+      "type": "start",
+      "x": 40,
+      "y": 80,
+      "params": {
+        "source": "none"
+      }
+    },
+    {
+      "id": "2",
+      "type": "draw_roi",
+      "x": 340,
+      "y": 80,
+      "params": {
+        "algorithm": "draw_rectangle1",
+        "row1": 20,
+        "col1": 30,
+        "row2": 90,
+        "col2": 120
+      }
+    },
+    {
+      "id": "3",
+      "type": "process_region",
+      "x": 640,
+      "y": 80,
+      "params": {
+        "algorithm": "morphology",
+        "op": "opening",
+        "shape": "circle",
+        "size": 3.5
+      }
+    },
+    {
+      "id": "4",
+      "type": "measure_region",
+      "x": 940,
+      "y": 80,
+      "params": {
+        "algorithm": "region_info"
+      }
+    },
+    {
+      "id": "5",
+      "type": "pass_fail",
+      "x": 1240,
+      "y": 80,
+      "params": {
+        "min": 6000,
+        "max": 7000
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "1",
+      "from": [
+        "1",
+        "out"
+      ],
+      "to": [
+        "2",
+        "gate"
+      ]
+    },
+    {
+      "id": "2",
+      "from": [
+        "2",
+        "region"
+      ],
+      "to": [
+        "3",
+        "region"
+      ]
+    },
+    {
+      "id": "3",
+      "from": [
+        "3",
+        "region"
+      ],
+      "to": [
+        "4",
+        "region"
+      ]
+    },
+    {
+      "id": "4",
+      "from": [
+        "4",
+        "area"
+      ],
+      "to": [
+        "5",
+        "value"
+      ]
+    }
+  ],
+  "groups": [],
+  "nextId": 6,
+  "nextLink": 5,
+  "viewNode": "3"
+}

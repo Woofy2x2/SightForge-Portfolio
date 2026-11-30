@@ -1,0 +1,79 @@
+{
+  "graph": "examples/area-inspection.json",
+  "timestamp": "2026-11-30T08:58:38.3310565Z",
+  "iterations": 1,
+  "okRuns": 1,
+  "ngRuns": 0,
+  "avgMs": 80.4,
+  "minMs": 80.4,
+  "maxMs": 80.4,
+  "summary": {
+    "execution": "succeeded",
+    "verdict": "pass",
+    "delivery": "not_requested",
+    "verdictNodes": [
+      "5"
+    ],
+    "requiresVerdict": true,
+    "passed": true,
+    "successful": true
+  },
+  "counters": {
+    "ExecutionSucceeded": 1,
+    "ExecutionFailed": 0,
+    "Canceled": 0,
+    "ProductPassed": 1,
+    "ProductFailed": 0,
+    "NotEvaluated": 0,
+    "DeliveryUnknown": 0
+  },
+  "rejectedRuns": 0,
+  "results": {
+    "2": {
+      "status": "ok",
+      "ms": 9.1,
+      "info": "1 regions \u00B7 total 6461 px",
+      "vals": null
+    },
+    "1": {
+      "status": "ok",
+      "ms": 8,
+      "info": "flow started \u2192 Main",
+      "vals": {
+        "out": "1",
+        "path": "\u0027\u0027",
+        "index": "0",
+        "count": "0"
+      }
+    },
+    "5": {
+      "status": "ok",
+      "ms": 0.7,
+      "info": "PASS \u2192 open \u0027pass\u0027 \u00B7 value=6449",
+      "vals": {
+        "ok": "1",
+        "ng": "0",
+        "text": "\u0027OK\u0027",
+        "pass": "1",
+        "fail": "0"
+      }
+    },
+    "4": {
+      "status": "ok",
+      "ms": 1.8,
+      "info": "1 regions \u00B7 area=6449",
+      "vals": {
+        "area": "6449",
+        "row": "55",
+        "col": "75",
+        "count": "1"
+      }
+    },
+    "3": {
+      "status": "ok",
+      "ms": 0.8,
+      "info": "opening circle 3.5 \u00B7 1 regions \u00B7 total 6449 px",
+      "vals": null
+    }
+  }
+}
